@@ -8,29 +8,51 @@ class ProductImageInline(admin.TabularInline):
 
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
-    list_display = ['name', 'category', 'product_type', 'price', 'available', 'created_at']
-    list_filter = ['category', 'available', 'product_type', 'created_at']
+    list_display = ['name', 'category', 'product_type', 'price', 'available', 'is_featured', 'created_at']  # Añadido 'is_featured'
+    list_filter = ['category', 'available', 'is_featured', 'product_type', 'created_at']  # Añadido 'is_featured'
     search_fields = ['name', 'description']
-    list_editable = ['price', 'available']
+    list_editable = ['price', 'available', 'is_featured']  # Añadido 'is_featured'
     
     fieldsets = [
         ('Información Básica', {
             'fields': ['name', 'category', 'product_type', 'price']
         }),
-        ('Descripción y Disponibilidad', {
-            'fields': ['description', 'available']
+        ('Estado y Destacado', {  # Nuevo fieldset
+            'fields': ['available', 'is_featured'],
+            'classes': ['wide']
+        }),
+        ('Descripción', {
+            'fields': ['description'],
+            'classes': ['wide']
         }),
         ('Imagen Principal', {
             'fields': ['image'],
             'classes': ['collapse']
         }),
+        ('Metadata (Automático)', {  # Opcional: para campos automáticos
+            'fields': ['slug'],
+            'classes': ['collapse']
+        }),
     ]
     
     inlines = [ProductImageInline]
+    
+    # Opcional: Acciones personalizadas para marcar/destacar productos
+    actions = ['mark_as_featured', 'mark_as_not_featured']
+    
+    def mark_as_featured(self, request, queryset):
+        updated = queryset.update(is_featured=True)
+        self.message_user(request, f'{updated} productos marcados como destacados.')
+    mark_as_featured.short_description = "Marcar productos seleccionados como destacados"
+    
+    def mark_as_not_featured(self, request, queryset):
+        updated = queryset.update(is_featured=False)
+        self.message_user(request, f'{updated} productos quitados de destacados.')
+    mark_as_not_featured.short_description = "Quitar productos seleccionados de destacados"
 
 @admin.register(Category)
 class CategoryAdmin(admin.ModelAdmin):
-    list_display = ['name', 'product_count', 'description_preview']
+    list_display = ['name', 'product_count', 'featured_product_count', 'description_preview']  # Añadido 'featured_product_count'
     search_fields = ['name']
     
     def description_preview(self, obj):
@@ -39,12 +61,16 @@ class CategoryAdmin(admin.ModelAdmin):
     
     def product_count(self, obj):
         return obj.product_set.count()
-    product_count.short_description = 'Productos'
+    product_count.short_description = 'Total Productos'
+    
+    def featured_product_count(self, obj):
+        return obj.product_set.filter(is_featured=True).count()
+    featured_product_count.short_description = 'Productos Destacados'
 
 @admin.register(ProductImage)
 class ProductImageAdmin(admin.ModelAdmin):
-    list_display = ['product', 'image_preview']
-    list_filter = ['product__category']
+    list_display = ['product', 'image_preview', 'product_is_featured']  # Añadido 'product_is_featured'
+    list_filter = ['product__category', 'product__is_featured']  # Añadido filtro por destacado
     
     def image_preview(self, obj):
         if obj.image:
@@ -52,3 +78,8 @@ class ProductImageAdmin(admin.ModelAdmin):
         return "Sin imagen"
     image_preview.allow_tags = True
     image_preview.short_description = 'Vista Previa'
+    
+    def product_is_featured(self, obj):
+        return obj.product.is_featured
+    product_is_featured.boolean = True
+    product_is_featured.short_description = '¿Destacado?'

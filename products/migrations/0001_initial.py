@@ -52,7 +52,7 @@ class Migration(migrations.Migration):
                             ("embutido", "Embutido"),
                             ("queso", "Queso"),
                             ("fiambre", "Fiambre"),
-                            ("otros", "Otros"),
+                            ("Postres", "Postres"),
                         ],
                         default="embutido",
                         max_length=20,

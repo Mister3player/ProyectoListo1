@@ -26,7 +26,7 @@ class ProductDetailView(DetailView):
 class ProductCreateView(LoginRequiredMixin, CreateView):
     model = Product
     template_name = 'products/product_form.html'
-    fields = ['name', 'description', 'price', 'category', 'image', 'available', 'product_type']
+    fields = ['name', 'description', 'price', 'category', 'image', 'available', 'product_type', 'is_featured']  # Añadido 'is_featured'
     success_url = reverse_lazy('products:product_list')
     
     def form_valid(self, form):
@@ -38,7 +38,7 @@ class ProductCreateView(LoginRequiredMixin, CreateView):
 class ProductUpdateView(LoginRequiredMixin, UpdateView):
     model = Product
     template_name = 'products/product_form.html'
-    fields = ['name', 'description', 'price', 'category', 'image', 'available', 'product_type']
+    fields = ['name', 'description', 'price', 'category', 'image', 'available', 'product_type', 'is_featured']  # Añadido 'is_featured'
     success_url = reverse_lazy('products:product_list')
 
 class ProductDeleteView(LoginRequiredMixin, DeleteView):
@@ -47,13 +47,20 @@ class ProductDeleteView(LoginRequiredMixin, DeleteView):
     success_url = reverse_lazy('products:product_list')
 
 # ==============================================================================
-# VIEWS FUNCIONALES PARA EL FRONT-END (NUEVAS Y CORREGIDAS)
+# VIEWS FUNCIONALES PARA EL FRONT-END (ACTUALIZADAS)
 # ==============================================================================
 
-# VISTA PARA LA PÁGINA PRINCIPAL (home.html)
+# VISTA PARA LA PÁGINA PRINCIPAL (home.html) - ACTUALIZADA
 def home_view(request):
-    # Obtener los 3 productos más recientes y disponibles
-    featured_products = Product.objects.filter(available=True).order_by('-created_at')[:3]
+    # Obtener productos destacados y disponibles (máximo 6)
+    featured_products = Product.objects.filter(
+        is_featured=True, 
+        available=True
+    ).order_by('-created_at')[:6]
+    
+    # Si no hay productos destacados, mostrar los últimos disponibles como fallback
+    if not featured_products:
+        featured_products = Product.objects.filter(available=True).order_by('-created_at')[:3]
     
     contexto = {'featured_products': featured_products}
     
@@ -72,6 +79,21 @@ def menu_view(request):
     contexto = {'categories': categories}
     
     return render(request, 'menu.html', contexto)
+
+# VISTA PARA PRODUCTOS DESTACADOS (opcional - si quieres una página separada)
+def featured_products_view(request):
+    """Vista para mostrar todos los productos destacados"""
+    featured_products = Product.objects.filter(
+        is_featured=True, 
+        available=True
+    ).order_by('-created_at')
+    
+    contexto = {
+        'featured_products': featured_products,
+        'title': 'Productos Destacados'
+    }
+    
+    return render(request, 'products/featured_list.html', contexto)
 
 # VISTAS SIMPLES PARA PÁGINAS ESTÁTICAS (Necesarias para que las URLs funcionen)
 def about_view(request):

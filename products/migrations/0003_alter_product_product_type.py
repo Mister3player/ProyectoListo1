@@ -15,13 +15,10 @@ class Migration(migrations.Migration):
             name="product_type",
             field=models.CharField(
                 choices=[
-                    ("embutido", "Embutido"),
-                    ("queso", "Queso"),
-                    ("fiambre", "Fiambre"),
                     ("bebida", "Bebida"),
                     ("tablita", "Tablita"),
                     ("panini", "Panini"),
-                    ("otros", "Otros"),
+                    ("Postres", "Postres"),
                 ],
                 default="otros",
                 max_length=20,

@@ -3,6 +3,67 @@
 {% block title %}Contacto - La Tablita - Charcutería Artesanal{% endblock %}
 
 {% block content %}
+
+<style>
+    body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: 
+            url('https://www.animalgourmet.com/wp-content/uploads/2020/07/norcia-1799878_1280-e1594065277829.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    .section {
+        padding: 6rem 2rem;
+        max-width: 1400px;
+        margin: 0 auto;
+        position: relative;
+        background: rgba(255, 255, 255, 0.51);
+        backdrop-filter: blur(2px);
+    }
+
+    /* Solo una línea superior sutil */
+    .section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 20%;
+        right: 20%;
+        height: 2px;
+        background: linear-gradient(
+            90deg,
+            transparent 0%,
+            rgba(212, 175, 55, 0.4) 50%,
+            transparent 100%
+        );
+    }
+
+    .section:nth-child(even) {
+        background: rgba(250, 250, 250, 0.9);
+    }
+
+    /* Efecto adicional para la primera sección */
+    .section:first-child::before {
+        height: 3px;
+        background: linear-gradient(
+            90deg,
+            transparent 0%,
+            rgba(212, 175, 55, 0.6) 50%,
+            transparent 100%
+        );
+        filter: blur(0.5px);
+    }
+</style>
+
 <!-- Hero Section de Contacto -->
 <section class="hero-section" style="padding: 6rem 2rem 4rem;">
     <div class="hero-container">

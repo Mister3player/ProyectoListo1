@@ -3,6 +3,67 @@
 {% block title %}Sobre Nosotros - La Tablita - Charcutería Artesanal{% endblock %}
 
 {% block content %}
+
+<style>
+    body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: 
+            url('https://www.animalgourmet.com/wp-content/uploads/2020/07/norcia-1799878_1280-e1594065277829.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    .section {
+        padding: 6rem 2rem;
+        max-width: 1400px;
+        margin: 0 auto;
+        position: relative;
+        background: rgba(255, 255, 255, 0.51);
+        backdrop-filter: blur(2px);
+    }
+
+    /* Solo una línea superior sutil */
+    .section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 20%;
+        right: 20%;
+        height: 2px;
+        background: linear-gradient(
+            90deg,
+            transparent 0%,
+            rgba(212, 175, 55, 0.4) 50%,
+            transparent 100%
+        );
+    }
+
+    .section:nth-child(even) {
+        background: rgba(250, 250, 250, 0.9);
+    }
+
+    /* Efecto adicional para la primera sección */
+    .section:first-child::before {
+        height: 3px;
+        background: linear-gradient(
+            90deg,
+            transparent 0%,
+            rgba(212, 175, 55, 0.6) 50%,
+            transparent 100%
+        );
+        filter: blur(0.5px);
+    }
+</style>
+
 <!-- Hero Section About -->
 <section class="hero-section" style="padding: 6rem 2rem 4rem;">
     <div class="hero-container">
@@ -64,12 +125,13 @@
         <h2 class="section-title">Conoce a Nuestra Fundadora</h2>
         
         <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 4rem; align-items: center; margin-top: 3rem;">
-            <!-- Imagen de la fundadora (placeholder) -->
+            <!-- Imagen de la fundadora (REAL) -->
             <div style="text-align: center;">
                 <div style="width: 300px; height: 300px; background: linear-gradient(135deg, var(--primary-gold), var(--dark-gold)); 
-                            border-radius: 50%; margin: 0 auto; display: flex; align-items: center; justify-content: center; 
-                            font-size: 4rem; color: white; box-shadow: 0 20px 40px rgba(212, 175, 55, 0.3);">
-                    👩‍🍳
+                            border-radius: 50%; margin: 0 auto; overflow: hidden; box-shadow: 0 20px 40px rgba(212, 175, 55, 0.3);">
+                    <img src="https://estampas.com//wp-content/uploads/2024/07/mariaevansretocada-4-jpg-152389.jpg" 
+                         alt="María Evans - Fundadora" 
+                         style="width: 100%; height: 100%; object-fit: cover;">
                 </div>
                 <p style="margin-top: 1rem; font-style: italic; color: var(--primary-gold);">
                     "Cada tablita cuenta una historia de amor"
@@ -78,14 +140,13 @@
 
             <!-- Texto sobre la fundadora -->
             <div>
-                <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--pure-black); 
-                          margin-bottom: 1.5rem;">
-                    Paolandreina - Fundadora y Chef
+                <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--pure-black); margin-bottom: 1.5rem;">
+                    María Evans - Fundadora y Chef Ejecutiva
                 </h3>
                 <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 1.5rem;">
-                    Con más de 8 años de experiencia en la gastronomía artesanal, Paolandreina transformó su pasión 
-                    por la charcutería en un negocio que hoy endulza los paladares de cientos de clientes. Su enfoque 
-                    está en rescatar las recetas tradicionales mientras incorpora técnicas modernas para crear productos únicos.
+                    Chef venezolana con más de 10 años de experiencia en gastronomía internacional y cocina de autor. 
+                    Especializada en fusionar sabores tradicionales venezolanos con técnicas contemporáneas, creando 
+                    experiencias culinarias únicas que honran nuestras raíces con un toque innovador.
                 </p>
                 <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem;">
                     "Crecí viendo a mi abuela preparar los mejores embutidos y quesos en nuestro pueblo. Esa tradición 

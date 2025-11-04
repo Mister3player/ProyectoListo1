@@ -16,6 +16,7 @@ class Product(models.Model):
     category = models.ForeignKey(Category, on_delete=models.CASCADE)
     image = models.ImageField(upload_to='products/', blank=True)
     available = models.BooleanField(default=True)
+    is_featured = models.BooleanField(default=False)  # Nuevo campo añadido aquí
     created_at = models.DateTimeField(auto_now_add=True)
     slug = models.SlugField(unique=True, blank=True)
     # Si quieres el tipo específico de charcutería:
@@ -29,6 +30,14 @@ class Product(models.Model):
         ('otros', 'Otros'),
     ]
     product_type = models.CharField(max_length=20, choices=PRODUCT_TYPES, default='otros')
+
+    def __str__(self):
+        return self.name
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.name)
+        super().save(*args, **kwargs)
     
     def __str__(self):
         return f"{self.name} - Bs.{self.price}"

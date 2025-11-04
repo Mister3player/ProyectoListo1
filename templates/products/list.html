@@ -14,7 +14,7 @@
                 {% endif %}
                 <div class="card-body">
                     <h5 class="card-title">{{ product.name }}</h5>
-                    <p class="card-text">Bs. {{ product.price }}</p>
+                    <p class="card-text">$.  {{ product.price }}</p>
                     <a href="{% url 'products:product_detail' product.pk %}" class="btn btn-info">Ver</a>
                     <a href="{% url 'products:product_update' product.pk %}" class="btn btn-warning">Editar</a>
                     <a href="{% url 'products:product_delete' product.pk %}" class="btn btn-danger">Eliminar</a>

@@ -4,6 +4,202 @@
 {% block title %}Menú Completo - La Tablita - Charcutería Artesanal{% endblock %}
 
 {% block content %}
+
+<style>
+    body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: 
+            url('https://www.animalgourmet.com/wp-content/uploads/2020/07/norcia-1799878_1280-e1594065277829.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    .section {
+        padding: 6rem 2rem;
+        max-width: 1400px;
+        margin: 0 auto;
+        position: relative;
+        background: rgba(255, 255, 255, 0.51);
+        backdrop-filter: blur(2px);
+    }
+
+    /* Solo una línea superior sutil */
+    .section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 20%;
+        right: 20%;
+        height: 2px;
+        background: linear-gradient(
+            90deg,
+            transparent 0%,
+            rgba(212, 175, 55, 0.4) 50%,
+            transparent 100%
+        );
+    }
+
+    .section:nth-child(even) {
+        background: rgba(250, 250, 250, 0.9);
+    }
+
+    /* Efecto adicional para la primera sección */
+    .section:first-child::before {
+        height: 3px;
+        background: linear-gradient(
+            90deg,
+            transparent 0%,
+            rgba(212, 175, 55, 0.6) 50%,
+            transparent 100%
+        );
+        filter: blur(0.5px);
+    }
+
+    /* Estilos para el botón Añadir al Carrito - Versión Menú */
+    .add-to-cart-button {
+        background: linear-gradient(135deg, var(--primary-gold), var(--dark-gold));
+        color: white;
+        border: none;
+        padding: 0.7rem 1.2rem;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 3px 12px rgba(212, 175, 55, 0.25);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        min-width: 90px;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+    }
+
+    .add-to-cart-button::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+        transition: left 0.6s ease;
+    }
+
+    .add-to-cart-button:hover {
+        transform: translateY(-2px) scale(1.02);
+        box-shadow: 0 5px 18px rgba(212, 175, 55, 0.35);
+        background: linear-gradient(135deg, #e6c34d, #c9a42e);
+    }
+
+    .add-to-cart-button:hover::before {
+        left: 100%;
+    }
+
+    .add-to-cart-button:active {
+        transform: translateY(0) scale(0.98);
+        box-shadow: 0 2px 8px rgba(212, 175, 55, 0.3);
+    }
+
+    .add-to-cart-button::after {
+        content: '🛒';
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+        display: inline-block;
+    }
+
+    .add-to-cart-button:hover::after {
+        transform: scale(1.15) rotate(-8deg);
+        animation: cartBounce 0.5s ease;
+    }
+
+    @keyframes cartBounce {
+        0%, 100% { transform: scale(1.15) rotate(-8deg); }
+        50% { transform: scale(1.25) rotate(-12deg); }
+    }
+
+    /* Estado de carga o éxito */
+    .add-to-cart-button.loading {
+        pointer-events: none;
+        opacity: 0.8;
+    }
+
+    .add-to-cart-button.added {
+        background: linear-gradient(135deg, #4CAF50, #45a049);
+        box-shadow: 0 3px 12px rgba(76, 175, 80, 0.25);
+    }
+
+    .add-to-cart-button.added::after {
+        content: '✓';
+        transform: scale(1.2);
+    }
+
+    /* Mejoras en el diseño de las tarjetas de producto del menú */
+    .product-card {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+        border-radius: 12px;
+        overflow: hidden;
+        background: white;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        border: 1px solid rgba(212, 175, 55, 0.1);
+    }
+
+    .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        border-color: rgba(212, 175, 55, 0.3);
+    }
+
+    .product-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid rgba(212, 175, 55, 0.15);
+    }
+
+    .product-price {
+        font-weight: bold;
+        color: var(--primary-gold);
+        font-size: 1.3rem;
+        font-family: 'Cormorant Garamond', serif;
+        letter-spacing: 0.5px;
+    }
+
+    /* Responsive para móviles */
+    @media (max-width: 768px) {
+        .add-to-cart-button {
+            padding: 0.6rem 1rem;
+            font-size: 0.8rem;
+            min-width: 80px;
+        }
+        
+        .product-footer {
+            flex-direction: column;
+            gap: 0.8rem;
+            align-items: stretch;
+        }
+        
+        .add-to-cart-button {
+            width: 100%;
+        }
+    }
+</style>
+
 <section class="hero-section" style="padding: 6rem 2rem 4rem;">
     <div class="hero-container">
         <h1 class="hero-title">Nuestro Menú</h1>
@@ -41,7 +237,7 @@
                             <p class="product-description">{{ product.description }}</p>
                             <div class="product-footer">
                                 <span class="product-price">Bs. {{ product.price }}</span>
-                                <button class="add-to-cart-button">Añadir</button>
+                                <button class="add-to-cart-button" onclick="event.stopPropagation(); addToCart('{{ product.id }}', '{{ product.name }}')">Añadir</button>
                             </div>
                         </div>
                     </div>
@@ -57,6 +253,7 @@
         <p class="section-subtitle">¡Pronto tendremos deliciosas tablitas y más productos disponibles! Estamos seleccionando lo mejor para ti.</p>
     </section>
 {% endfor %}
+
 <section class="section" style="text-align: center;">
     <a href="https://wa.me/+584125951835?text=Hola%20La%20Tablita%2C%20me%20gustaría%20hacer%20un%20pedido%20del%20menú" 
            class="whatsapp-button" target="_blank">
@@ -69,9 +266,41 @@
 
 <script>
 function openProductModal(productId) {
-    // Aquí puedes implementar modales específicos para cada producto
     const waUrl = `https://wa.me/+584125951835?text=Hola%20La%20Tablita%2C%20me%20gustaría%20ordenar%20el%20producto%20con%20ID%20${productId}`;
     window.open(waUrl, '_blank');
 }
+
+function addToCart(productId, productName) {
+    const button = event.target;
+    
+    // Animación de añadir al carrito
+    button.classList.add('loading');
+    button.innerHTML = 'Añadiendo...';
+    
+    setTimeout(() => {
+        button.classList.remove('loading');
+        button.classList.add('added');
+        button.innerHTML = 'Añadido ✓';
+        
+        // Aquí puedes agregar la lógica real del carrito
+        console.log(`Producto añadido: ${productName} (ID: ${productId})`);
+        
+        // Restaurar el botón después de 2 segundos
+        setTimeout(() => {
+            button.classList.remove('added');
+            button.innerHTML = 'Añadir 🛒';
+        }, 2000);
+    }, 800);
+}
+
+// Prevenir que el clic en el botón active el modal de la tarjeta
+document.addEventListener('DOMContentLoaded', function() {
+    const buttons = document.querySelectorAll('.add-to-cart-button');
+    buttons.forEach(button => {
+        button.addEventListener('click', function(e) {
+            e.stopPropagation();
+        });
+    });
+});
 </script>
 {% endblock content %}
